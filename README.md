@@ -154,9 +154,10 @@ PostHog (EU project) runs alongside Google Analytics. It sends through the manag
 `t.namespace.ninja`, and the cookie is shared across `*.namespace.ninja`, so a visit carries over
 to app.namespace.ninja.
 
-- **Config.** Set `NEXT_PUBLIC_POSTHOG_KEY` (and optionally `NEXT_PUBLIC_POSTHOG_HOST`). These are
-  inlined at build time, so the Docker image takes them as build args. Analytics is off without a
-  key, and never runs in development.
+- **Config.** None is needed. `lib/site.ts` holds the public project key as a default, like the GA
+  ID, because `NEXT_PUBLIC_*` is inlined at build time and the image build takes no build args.
+  `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` can override it at build time.
+  Analytics never runs in development.
 - **Init.** `instrumentation-client.ts` starts PostHog before hydration. It turns on pageviews,
   time on page, scroll depth, autocapture, heatmaps, rage and dead clicks, web vitals, exceptions
   and session replay (inputs masked). Every event carries `page_type`, `post_slug` and
