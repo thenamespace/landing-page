@@ -14,11 +14,12 @@ const FORBIDDEN_PROPS = ["email", "name", "attendee", "attendees"];
 
 /**
  * Starts PostHog (EU project, through the t.namespace.ninja managed proxy). Off without a key and
- * in local development. Runs from instrumentation-client.ts, before the app hydrates.
+ * outside production (namespace.ninja). Runs from instrumentation-client.ts, before the app hydrates.
  */
 export function initAnalytics() {
   if (enabled || typeof window === "undefined" || !SITE.posthog.key) return;
-  if (process.env.NODE_ENV !== "production" || detectAppEnv(window.location.hostname) === "development") return;
+  // Production only: previews, staging and local development never report, whatever env is set.
+  if (process.env.NODE_ENV !== "production" || detectAppEnv(window.location.hostname) !== "production") return;
 
   posthog.init(SITE.posthog.key, {
     api_host: SITE.posthog.host,
