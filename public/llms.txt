@@ -37,6 +37,7 @@ Namespace issues ENS subnames, also referred to as ENS usernames, web3 usernames
 - [API Reference](https://docs.namespace.ninja/api-reference/introduction)
 - [Quickstart Guide](https://docs.namespace.ninja/developer-guide/quickstart)
 - [SDK Guide](https://docs.namespace.ninja/developer-guide/sdks/introduction)
+- [Agent Skills](https://docs.namespace.ninja/developer-guide/skills): Installable skills for AI coding agents, one per Namespace SDK or product. `universal-usernames` builds the Universal Usernames profile endpoint: `npx skills add thenamespace/skills -s universal-usernames`
 
 ## Blog
 
