@@ -97,7 +97,7 @@ Signup                    Namespace                     Everywhere else
 
 Issue and resolve your first subname on Sepolia before wiring anything into your product.
 
-**1. Get an API key** from the [Dev Portal](https://dev.namespace.ninja) <!-- TODO(docs): confirm portal URL + key issuance flow -->
+**1. Get an API key** from the [Namespace App](https://app.namespace.ninja/offchain?activeTab=apiKeys) <!-- TODO(docs): confirm portal URL + key issuance flow -->
 
 **2. Install the SDK**
 
