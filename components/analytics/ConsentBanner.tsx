@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { onConsentOpen, readConsent, writeConsent, type ConsentChoice } from "@/lib/analytics/consent";
 
 /**
- * Cookie consent banner in the site's own look: a CTA-style dark card and the hero buttons.
+ * Cookie consent banner in the site's own look, bottom-right on desktop (full width on phones): a CTA-style dark card and the hero buttons.
  * "Accept all" is the highlighted choice (white, like "Launch App"); "Only necessary" sits on the
  * same layer at the same size (outlined, like "Dev Docs"), so rejecting stays as easy as accepting,
  * as EU regulators require. Shown until the visitor chooses, and again from "Cookie settings".
@@ -33,7 +33,7 @@ export function ConsentBanner() {
       role="dialog"
       aria-labelledby="consent-title"
       aria-describedby="consent-text"
-      className="fixed inset-x-3 bottom-3 z-[1002] mx-auto max-w-[36rem] p-6 text-white shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6"
+      className="fixed inset-x-3 bottom-3 z-[1002] p-6 text-white shadow-2xl backdrop-blur-md sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[26rem]"
       style={{
         background: "rgba(24, 24, 26, 0.94)",
         border: "1px solid rgba(255, 255, 255, 0.1)",
