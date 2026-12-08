@@ -2,6 +2,7 @@ import posthog from "posthog-js";
 
 import { SITE } from "@/lib/site";
 
+import { clearAnalyticsCookies, onConsentChange, readConsent, type ConsentChoice } from "./consent";
 import { detectAppEnv, pageContext } from "./page-context";
 import { TAXONOMY_VERSION } from "./taxonomy/shared";
 
@@ -37,6 +38,9 @@ export function initAnalytics() {
     capture_heatmaps: true,
     capture_pageleave: true,
     capture_pageview: "history_change",
+    // Nothing is sent until the visitor answers the banner; after a "reject", PostHog runs without
+    // cookies or storage (anonymous counts only). Requires cookieless mode in the project settings.
+    cookieless_mode: "on_reject",
     capture_performance: { network_timing: true, web_vitals: true, web_vitals_attribution: true },
     cross_subdomain_cookie: true,
     custom_campaign_params: ["ref", "via"],
@@ -52,6 +56,22 @@ export function initAnalytics() {
     taxonomy_version: TAXONOMY_VERSION,
   });
   enabled = true;
+  applyConsent(readConsent());
+  onConsentChange(applyConsent);
+}
+
+/** Syncs PostHog with the shared consent cookie (also called after the visitor changes their mind). */
+function applyConsent(choice: ConsentChoice | null) {
+  if (!choice) return;
+  const status = posthog.get_explicit_consent_status();
+  if (choice === "granted" && status !== "granted") {
+    posthog.opt_in_capturing({ captureEventName: false });
+  } else if (choice === "denied" && status !== "denied") {
+    // Forget the cookie-based identity from an earlier "accept" before switching to cookieless.
+    if (status === "granted") posthog.reset();
+    posthog.opt_out_capturing();
+    clearAnalyticsCookies();
+  }
 }
 
 export { posthog };
