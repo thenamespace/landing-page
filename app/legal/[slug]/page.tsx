@@ -10,18 +10,22 @@ import { JsonLd } from "@/lib/jsonld";
 
 const ALLOWED = new Set(["disclaimer", "privacy-policy", "terms-of-service"]);
 
-const META: Record<string, { title: string; description: string }> = {
+/** `updated` is the date the document's content last changed (YYYY-MM-DD); bump it with every edit. */
+const META: Record<string, { title: string; description: string; updated: string }> = {
   disclaimer: {
     title: "Disclaimer",
     description: "Disclaimer for the Namespace platform: how ENS name and subname management works, third-party responsibility, NFT ownership, and the limits of our liability.",
+    updated: "2026-04-22",
   },
   "privacy-policy": {
     title: "Privacy Policy",
-    description: "How Namespace collects, uses, shares and protects personal information, wallet addresses and transaction data when you use the platform, and your rights.",
+    description: "How Namespace collects, uses, shares and protects information, including wallet addresses, analytics, cookies and session recordings, and the rights you have.",
+    updated: "2026-12-08",
   },
   "terms-of-service": {
     title: "Terms of Service",
     description: "The terms that govern your use of Namespace's platform and services for ENS names and subnames, including ownership, assumption of risk and termination.",
+    updated: "2026-12-08",
   },
 };
 
@@ -84,7 +88,15 @@ export default async function LegalPage({
             {meta.description}
           </p>
           <div className="mt-8 text-xs font-mono uppercase tracking-widest text-text-subtle">
-            Last updated · {new Date().getFullYear()}
+            Last updated ·{" "}
+            <time dateTime={meta.updated}>
+              {new Date(`${meta.updated}T00:00:00Z`).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
           </div>
         </Container>
       </Section>
