@@ -44,14 +44,10 @@ export function ConsentBanner() {
       <p id="consent-title" className="mt-2 text-lg font-medium leading-snug">
         Help us build a better Namespace
       </p>
-      <div id="consent-text" className="mt-2 space-y-2 text-sm leading-relaxed text-white/70">
+      <div id="consent-text" className="mt-2 text-sm leading-relaxed text-white/70">
         <p>
           Analytics cookies show us which features you use and where things break, so we can fix them faster. We
-          never sell your data or use it for ads.
-        </p>
-        <p className="text-white/50">
-          &ldquo;Only necessary&rdquo; keeps it to anonymous stats without cookies. Your choice applies across
-          Namespace.{" "}
+          never sell your data or use it for ads.{" "}
           <a href="/legal/privacy-policy" className="underline underline-offset-2" style={{ color: "rgba(255,255,255,0.85)" }}>
             Privacy Policy
           </a>
