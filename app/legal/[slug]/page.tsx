@@ -14,18 +14,18 @@ const ALLOWED = new Set(["disclaimer", "privacy-policy", "terms-of-service"]);
 const META: Record<string, { title: string; description: string; updated: string }> = {
   disclaimer: {
     title: "Disclaimer",
-    description: "Disclaimer for the Namespace platform: how ENS name and subname management works, third-party responsibility, NFT ownership, and the limits of our liability.",
-    updated: "2026-04-22",
+    description: "Disclaimer for the Namespace platform: what Namespace does, responsibility for other users and third parties, financial and technical risks, and the limits of our liability.",
+    updated: "2026-12-11",
   },
   "privacy-policy": {
     title: "Privacy Policy",
     description: "How Namespace collects, uses, shares and protects information, including wallet addresses, analytics, cookies and session recordings, and the rights you have.",
-    updated: "2026-12-08",
+    updated: "2026-12-11",
   },
   "terms-of-service": {
     title: "Terms of Service",
-    description: "The terms that govern your use of Namespace's platform and services for ENS names and subnames, including ownership, assumption of risk and termination.",
-    updated: "2026-12-08",
+    description: "The terms that govern your use of Namespace's ENS naming infrastructure, including fees, names and subnames, developer tools, liability and governing law.",
+    updated: "2026-12-11",
   },
 };
 
