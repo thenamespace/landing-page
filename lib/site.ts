@@ -8,6 +8,15 @@ export const SITE = {
     "https://namespace.ninja/assets/images/og-image.png",
   twitter: "@namespace_eth",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "G-1K699QQ114",
+  /**
+   * PostHog (EU) through the managed reverse proxy; off in development. Like gaId, the public
+   * project key has a default: NEXT_PUBLIC_* is inlined at build time and the image build takes
+   * no build args. `||` so an empty override still falls back.
+   */
+  posthog: {
+    key: process.env.NEXT_PUBLIC_POSTHOG_KEY || "phc_AP6AoXNbccs3nMmRZDodLQjzSrKWzKwibQG9pkrwQXCB",
+    host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://t.namespace.ninja",
+  },
   locale: "en_US",
 
   /**

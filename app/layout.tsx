@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "../styles/globals.css";
 import "../styles/webflow-page-overrides.css";
+import { AnalyticsRouteEffects } from "@/components/analytics/AnalyticsRouteEffects";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { SITE, annDismissedKey, ANN_DISMISSED_VALUE } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/jsonld";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
@@ -112,6 +115,7 @@ export default function RootLayout({
       <body>
         <AnnouncementBar />
         {children}
+        <AnalyticsRouteEffects />
 
         {/* ── GSAP + ScrollTrigger + Observer - sticky benefits, scroll anims ── */}
         <Script
@@ -137,21 +141,9 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
-        {/* ── Google Analytics ── */}
-        {SITE.gaId ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${SITE.gaId}');`}
-            </Script>
-          </>
-        ) : null}
+        {/* ── Google Analytics: loads only after cookie consent ── */}
+        {SITE.gaId ? <GoogleAnalytics id={SITE.gaId} /> : null}
+        <ConsentBanner />
       </body>
     </html>
   );
