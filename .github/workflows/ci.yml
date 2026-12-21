@@ -7,6 +7,8 @@ on:
 jobs:
   build-and-push:
     uses: thenamespace/.github-private/.github/workflows/gcp-oidc-docker-build-push.yaml@main
+    # Passes POSTHOG_SOURCEMAPS_API_KEY, which the build uses to upload sourcemaps to PostHog.
+    secrets: inherit
     permissions:
       contents: read
       id-token: write
