@@ -173,7 +173,7 @@ to app.namespace.ninja.
   `instrumentation.ts` (`onRequestError`) and sends `landing:newsletter_server_complete` from
   `/api/subscribe`. It uses the visitor's PostHog id only after "Accept all"; otherwise the event
   is anonymous.
-- **Releases and sourcemaps.** The image build passes `GIT_SHA` (the image tag) as a build arg.
+- **Releases and sourcemaps.** The image build (`.github/workflows/ci.yml`) passes `GIT_SHA` (the image tag) as a build arg.
   It becomes `app_version` on every event and the release in error tracking. With the
   `POSTHOG_SOURCEMAPS_API_KEY` repository secret (a personal API key with `error_tracking:write`),
   `next build` uploads the sourcemaps to PostHog and deletes them (`next.config.ts`). Without the
