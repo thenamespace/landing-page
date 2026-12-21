@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
+import { captureServerEvent } from "@/lib/analytics/server";
+
 export const runtime = "edge";
 
 /* ─── Simple in-memory rate limiter ───
@@ -107,6 +109,9 @@ export async function POST(request: Request) {
     // surfaced cleanly via the SDK, so we treat known messages as success.
     const message = error.message || "";
     if (/already exists|duplicate/i.test(message)) {
+      await captureServerEvent(request.headers, "landing:newsletter_server_complete", {
+        is_already_subscribed: true,
+      });
       return NextResponse.json(
         { success: true, message: "Already subscribed" },
         { headers: corsHeaders() },
@@ -118,6 +123,9 @@ export async function POST(request: Request) {
     );
   }
 
+  await captureServerEvent(request.headers, "landing:newsletter_server_complete", {
+    is_already_subscribed: false,
+  });
   return NextResponse.json(
     { success: true, id: data?.id },
     { headers: corsHeaders() },

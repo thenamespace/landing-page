@@ -36,6 +36,9 @@ export const commonSuperProps = {
     appEnvs,
     "Deployment environment, derived from hostname / env at init.",
   ),
+  app_version: p.string(
+    "Short git commit SHA of the build, the same as its image tag; dev for local builds.",
+  ),
   taxonomy_version: p.number(
     "Version of this tracking plan the client was built against.",
   ),
@@ -86,7 +89,6 @@ export const landingSuperProps = {
 export const webappSuperProps = {
   ...commonSuperProps,
   flag_ens_v2_enabled: p.boolean("VITE_ENABLE_ENS_V2."),
-  flag_ens_v2_issuing_paused: p.boolean("VITE_ENS_V2_ISSUING_PAUSED."),
   flag_v2_widget_enabled: p.boolean("VITE_ENABLE_V2_WIDGET."),
   is_siwe_signed_in: p.boolean(
     "A valid SIWE session exists for the connected address.",

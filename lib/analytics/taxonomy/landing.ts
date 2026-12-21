@@ -239,6 +239,17 @@ export const landingEvents = {
     },
     trigger: "SubscribeForm.tsx error branches (l.43-49).",
   }),
+  "landing:newsletter_server_complete": defineEvent({
+    description:
+      "Newsletter signup stored in Resend, sent by the server so ad blockers cannot hide it.",
+    props: {
+      is_already_subscribed: p.boolean(
+        "Resend answered that the contact exists.",
+      ),
+    },
+    trigger:
+      "app/api/subscribe/route.ts success branches. Identified only when the PostHog cookie exists (consent given); otherwise anonymous, without a person profile. Never send the email.",
+  }),
 
   // ── Newsletter ───────────────────────────────────────────────────────────────────────────
   "landing:newsletter_submit": defineEvent({

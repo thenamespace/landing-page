@@ -53,6 +53,7 @@ export function initAnalytics() {
   posthog.register({
     app: "landing",
     app_env: detectAppEnv(window.location.hostname),
+    app_version: process.env.APP_VERSION ?? "dev",
     taxonomy_version: TAXONOMY_VERSION,
   });
   enabled = true;

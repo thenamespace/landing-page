@@ -5,15 +5,51 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Inlined from the shared gcp-oidc-docker-build-push workflow, so the image can get the git SHA
+  # (release tag) and the PostHog sourcemaps key, which the shared workflow does not pass.
   build-and-push:
-    uses: thenamespace/.github-private/.github/workflows/gcp-oidc-docker-build-push.yaml@main
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
-    with:
-      project_id: prod-9427
-      region: europe-west3
-      workload_identity_provider: projects/397196751430/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+    env:
+      IMAGE: europe-west3-docker.pkg.dev/prod-9427/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: prod-9427
+          workload_identity_provider: projects/397196751430/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure docker for artifact registry
+        run: gcloud auth configure-docker europe-west3-docker.pkg.dev
+
+      - name: Build and push
+        env:
+          # Optional: without it the build skips the sourcemap upload.
+          POSTHOG_SOURCEMAPS_API_KEY: ${{ secrets.POSTHOG_SOURCEMAPS_API_KEY }}
+        run: |
+          SHA_SHORT=$(git rev-parse --short HEAD)
+          if [[ $GITHUB_REF == refs/tags/* ]]; then VERSION=${GITHUB_REF#refs/tags/}; else VERSION=latest; fi
+
+          docker build \
+            --build-arg "GIT_SHA=$SHA_SHORT" \
+            --secret "id=posthog_sourcemaps_api_key,env=POSTHOG_SOURCEMAPS_API_KEY" \
+            -t "$IMAGE:$SHA_SHORT" -t "$IMAGE:$VERSION" .
+
+          docker push "$IMAGE:$SHA_SHORT"
+          docker push "$IMAGE:$VERSION"
+          if [[ $GITHUB_REF == refs/heads/main ]]; then
+            docker tag "$IMAGE:$SHA_SHORT" "$IMAGE:latest"
+            docker push "$IMAGE:latest"
+          fi
+
   update-staging:
     needs: build-and-push
     uses: thenamespace/.github-private/.github/workflows/repository-dispatch.yaml@main
