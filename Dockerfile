@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM node:22-alpine AS base
 
 # Install dependencies only when needed
@@ -14,7 +15,14 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-RUN npm run build
+# Short commit SHA: the PostHog release (app_version) and the image tag.
+ARG GIT_SHA=dev
+ENV GIT_SHA=$GIT_SHA
+
+# With the optional posthog_sourcemaps_api_key secret, the build uploads sourcemaps to PostHog and
+# deletes them, so no map reaches the image.
+RUN --mount=type=secret,id=posthog_sourcemaps_api_key,env=POSTHOG_SOURCEMAPS_API_KEY \
+    npm run build
 
 # Production image
 FROM base AS runner
