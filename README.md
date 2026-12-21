@@ -173,11 +173,12 @@ to app.namespace.ninja.
   `instrumentation.ts` (`onRequestError`) and sends `landing:newsletter_server_complete` from
   `/api/subscribe`. It uses the visitor's PostHog id only after "Accept all"; otherwise the event
   is anonymous.
-- **Releases and sourcemaps.** The image build (`.github/workflows/ci.yml`) passes `GIT_SHA` (the image tag) as a build arg.
-  It becomes `app_version` on every event and the release in error tracking. With the
-  `POSTHOG_SOURCEMAPS_API_KEY` repository secret (a personal API key with `error_tracking:write`),
-  `next build` uploads the sourcemaps to PostHog and deletes them (`next.config.ts`). Without the
-  key, no sourcemaps are made.
+- **Releases and sourcemaps.** The build's short commit SHA (`VERCEL_GIT_COMMIT_SHA` on Vercel,
+  the `GIT_SHA` build arg in the Docker image) becomes `app_version` on every event and the release
+  in error tracking. With `POSTHOG_SOURCEMAPS_API_KEY` set at build time (a Vercel Production env
+  var, or the repository secret for `.github/workflows/ci.yml`), `next build` uploads the
+  sourcemaps to PostHog and deletes them (`next.config.ts`). Without the key, no sourcemaps are
+  made.
 - **Taxonomy.** `lib/analytics/taxonomy/` is generated from `webapp/packages/analytics`. Don't edit
   it here. Change it there, then run `pnpm --filter @namespace/analytics sync:landing`. The full
   event catalog and the dashboards live in that package.

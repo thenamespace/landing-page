@@ -4,9 +4,10 @@ import type { NextConfig } from "next";
 /** PostHog EU project "Namespace". A project id is not a secret. */
 const POSTHOG_PROJECT_ID = "326435";
 
-// The image build passes GIT_SHA as a build arg and the key as a BuildKit secret (Dockerfile).
+// Production builds on Vercel, which sets VERCEL_GIT_COMMIT_SHA. The Docker image build passes
+// GIT_SHA and the key as a BuildKit secret (Dockerfile).
 // Without the key (local and preview builds), no sourcemaps are generated or uploaded.
-const appVersion = process.env.GIT_SHA || "dev";
+const appVersion = process.env.GIT_SHA || process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || "dev";
 const sourcemapsApiKey = process.env.POSTHOG_SOURCEMAPS_API_KEY;
 
 const config: NextConfig = {
