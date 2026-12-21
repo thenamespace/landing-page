@@ -3,6 +3,8 @@
  * Uses Webflow CSS classes for styling. Server component (no state).
  */
 
+import { CookieSettingsButton } from "@/components/analytics/CookieSettingsButton";
+
 
 /* ── Footer link columns data ── */
 const SOLUTIONS_LINKS = [
@@ -203,6 +205,7 @@ export function Footer() {
               <a href="/legal/terms-of-service" className="footer_legal-link">Terms of Service</a>
               <a href="/legal/privacy-policy" className="footer_legal-link">Privacy Policy</a>
               <a href="/legal/disclaimer" className="footer_legal-link">Disclaimer</a>
+              <CookieSettingsButton className="footer_legal-link" />
             </div>
           </div>
         </div>
